@@ -879,6 +879,7 @@ Public Module DTE
             Dim clave = FE_Llave
             Dim fechaResolucion = FE_FResolucion
             Dim resolucion = FE_NResolucion
+            Dim wDOLAR As Decimal = G_DOLAR   'Tomar el dolar de hoy recuperado
 
             If tipoDoc = TiposDoc.FacturaExportacion Or tipoDoc = TiposDoc.NotaCreditoExportacion Or tipoDoc = TiposDoc.NotaDebitoExportacion Then
                 'Permitir documento
@@ -1058,6 +1059,13 @@ Public Module DTE
             'NOTA IMPORTANTE: Al vender en peso chileno, la conversion es en peso chileno.  
             '                 Al vender en dolar, se hace la venta en dolar y en esta seccion se anota la conversion en peso chileno
 
+            'Si el documento es en dolares, se debe enviar el dolar de HOY si el documento tiene fecha de emisión de hoy.  Caso contrario, se debe enviar el dolar del día de emisión del documento.
+            If DocG.Fecha.Date = Date.Today Then
+                wDOLAR = G_DOLAR
+            Else
+                wDOLAR = clienterest.ObtenerDolar(DocG.Fecha)
+            End If
+
             Exp.Encabezado.OtraMoneda = New DocumentoDTE.SiiDte.OtraMonedaA()
             'Exp.Encabezado.OtraMoneda.TpoMoneda = DocumentoDTE.SiiDte.Enumerations.TipMonType.DOLARSpaceUSA
             'Exp.Encabezado.OtraMoneda.MntTotOtrMnda = (DocG.Total / G_DOLAR).ToDecimal(2)
@@ -1066,9 +1074,9 @@ Public Module DTE
 
             If DocG.Moneda.Trim = "USD" Then
                 Exp.Encabezado.OtraMoneda.TpoMoneda = DocumentoDTE.SiiDte.Enumerations.TipMonType.PESOSpaceCL
-                Exp.Encabezado.OtraMoneda.MntTotOtrMnda = (DocG.Total * G_DOLAR).ToDecimal(2)
-                Exp.Encabezado.OtraMoneda.TpoCambio = G_DOLAR
-                Exp.Encabezado.OtraMoneda.MntExeOtrMnda = (DocG.Total * G_DOLAR).ToDecimal(2)
+                Exp.Encabezado.OtraMoneda.MntTotOtrMnda = (DocG.Total * wDOLAR).ToDecimal(2)
+                Exp.Encabezado.OtraMoneda.TpoCambio = wDOLAR
+                Exp.Encabezado.OtraMoneda.MntExeOtrMnda = (DocG.Total * wDOLAR).ToDecimal(2)
             Else
                 Exp.Encabezado.OtraMoneda.TpoMoneda = DocumentoDTE.SiiDte.Enumerations.TipMonType.PESOSpaceCL
                 Exp.Encabezado.OtraMoneda.MntTotOtrMnda = DocG.Total.ToInt()

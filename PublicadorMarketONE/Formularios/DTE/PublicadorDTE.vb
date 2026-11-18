@@ -464,7 +464,7 @@ Public Class PublicadorDTE
                 Dim motivo = ValidarParaEnvio(docG)
                 If motivo = "" AndAlso If(docG.Moneda, "").Trim = "USD" AndAlso G_DOLAR <= 0 AndAlso
                    {TiposDoc.FacturaExportacion, TiposDoc.NotaCreditoExportacion, TiposDoc.NotaDebitoExportacion}.Contains(tipoDoc) Then
-                    motivo = "No se pudo obtener el valor del dólar: el documento en USD queda para el ciclo siguiente."
+                    motivo = "No se pudo obtener el valor del dólar (Banco Central): el documento en USD queda para el ciclo siguiente."
                 End If
                 If motivo <> "" Then
                     MarcarError(documento, motivo)
