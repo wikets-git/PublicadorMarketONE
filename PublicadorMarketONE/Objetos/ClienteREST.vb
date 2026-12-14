@@ -9,6 +9,8 @@ Imports Newtonsoft.Json
 ''' </summary>
 Public Class ClienteREST
 
+    Private Const SERIE_DOLAR As String = "F073.TCO.PRE.Z.D"
+
     Private Const CMF_APIKEY As String = "9345d5bff36b42f0b4b1c942b6de2a97bb72d1b8"
     Private Const BCCH_USER As String = "pedro@wikets.cl"   ' usuario registrado en si3.bcentral.cl
     Private Const BCCH_PASS As String = "Earendil9"
@@ -32,7 +34,7 @@ Public Class ClienteREST
             Dim url = "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx" &
                   "?user=" & Uri.EscapeDataString(BCCH_USER) &
                   "&pass=" & Uri.EscapeDataString(BCCH_PASS) &
-                  "&function=GetSeries&timeseries=F073.TCO.PRE.Z.D" &
+                  "&function=GetSeries&timeseries=" & SERIE_DOLAR &
                   "&firstdate=" & desde.ToString("yyyy-MM-dd") &
                   "&lastdate=" & hasta.ToString("yyyy-MM-dd")
 
