@@ -382,7 +382,7 @@ Partial Class PublicadorDTE
         '
         'TipoDocDescripcion
         '
-        Me.TipoDocDescripcion.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.TipoDocDescripcion.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.TipoDocDescripcion.DataPropertyName = "TipoDocDescripcion"
         Me.TipoDocDescripcion.HeaderText = "Documento"
         Me.TipoDocDescripcion.Name = "TipoDocDescripcion"
@@ -464,7 +464,7 @@ Partial Class PublicadorDTE
         '
         'EstadoDataGridViewTextBoxColumn
         '
-        Me.EstadoDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.EstadoDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.EstadoDataGridViewTextBoxColumn.DataPropertyName = "Estado"
         Me.EstadoDataGridViewTextBoxColumn.HeaderText = "Estado"
         Me.EstadoDataGridViewTextBoxColumn.Name = "EstadoDataGridViewTextBoxColumn"
@@ -473,7 +473,7 @@ Partial Class PublicadorDTE
         '
         'NumDocDataGridViewTextBoxColumn
         '
-        Me.NumDocDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.NumDocDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.NumDocDataGridViewTextBoxColumn.DataPropertyName = "NumDoc"
         Me.NumDocDataGridViewTextBoxColumn.HeaderText = "Número"
         Me.NumDocDataGridViewTextBoxColumn.Name = "NumDocDataGridViewTextBoxColumn"
@@ -482,7 +482,7 @@ Partial Class PublicadorDTE
         '
         'FechaDataGridViewTextBoxColumn
         '
-        Me.FechaDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.FechaDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.FechaDataGridViewTextBoxColumn.DataPropertyName = "Fecha"
         DataGridViewCellStyle1.Format = "g"
         DataGridViewCellStyle1.NullValue = Nothing
@@ -494,7 +494,7 @@ Partial Class PublicadorDTE
         '
         'UsuarioDataGridViewTextBoxColumn
         '
-        Me.UsuarioDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.UsuarioDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.UsuarioDataGridViewTextBoxColumn.DataPropertyName = "Usuario"
         Me.UsuarioDataGridViewTextBoxColumn.HeaderText = "Usuario"
         Me.UsuarioDataGridViewTextBoxColumn.Name = "UsuarioDataGridViewTextBoxColumn"
@@ -503,7 +503,7 @@ Partial Class PublicadorDTE
         '
         'NombreLocalDataGridViewTextBoxColumn
         '
-        Me.NombreLocalDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.NombreLocalDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.NombreLocalDataGridViewTextBoxColumn.DataPropertyName = "NombreLocal"
         Me.NombreLocalDataGridViewTextBoxColumn.HeaderText = "Local"
         Me.NombreLocalDataGridViewTextBoxColumn.Name = "NombreLocalDataGridViewTextBoxColumn"
@@ -512,7 +512,7 @@ Partial Class PublicadorDTE
         '
         'ClienteDataGridViewTextBoxColumn
         '
-        Me.ClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.ClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.ClienteDataGridViewTextBoxColumn.DataPropertyName = "Cliente"
         Me.ClienteDataGridViewTextBoxColumn.HeaderText = "Cliente"
         Me.ClienteDataGridViewTextBoxColumn.Name = "ClienteDataGridViewTextBoxColumn"
@@ -521,7 +521,7 @@ Partial Class PublicadorDTE
         '
         'RutClienteDataGridViewTextBoxColumn
         '
-        Me.RutClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.RutClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.RutClienteDataGridViewTextBoxColumn.DataPropertyName = "RutCliente"
         Me.RutClienteDataGridViewTextBoxColumn.HeaderText = "Rut"
         Me.RutClienteDataGridViewTextBoxColumn.Name = "RutClienteDataGridViewTextBoxColumn"
@@ -530,7 +530,7 @@ Partial Class PublicadorDTE
         '
         'NombreClienteDataGridViewTextBoxColumn
         '
-        Me.NombreClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.NombreClienteDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.NombreClienteDataGridViewTextBoxColumn.DataPropertyName = "NombreCliente"
         Me.NombreClienteDataGridViewTextBoxColumn.HeaderText = "Nombre"
         Me.NombreClienteDataGridViewTextBoxColumn.Name = "NombreClienteDataGridViewTextBoxColumn"
@@ -539,7 +539,7 @@ Partial Class PublicadorDTE
         '
         'FPagoDescripcionDataGridViewTextBoxColumn
         '
-        Me.FPagoDescripcionDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.FPagoDescripcionDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.FPagoDescripcionDataGridViewTextBoxColumn.DataPropertyName = "FPagoDescripcion"
         Me.FPagoDescripcionDataGridViewTextBoxColumn.HeaderText = "F.Pago"
         Me.FPagoDescripcionDataGridViewTextBoxColumn.Name = "FPagoDescripcionDataGridViewTextBoxColumn"
@@ -548,7 +548,7 @@ Partial Class PublicadorDTE
         '
         'MontoDocumentoDataGridViewTextBoxColumn
         '
-        Me.MontoDocumentoDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.MontoDocumentoDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.MontoDocumentoDataGridViewTextBoxColumn.DataPropertyName = "MontoDocumento"
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -562,7 +562,7 @@ Partial Class PublicadorDTE
         '
         'ObservacionDataGridViewTextBoxColumn
         '
-        Me.ObservacionDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells
+        Me.ObservacionDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells
         Me.ObservacionDataGridViewTextBoxColumn.DataPropertyName = "Observacion"
         DataGridViewCellStyle4.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ObservacionDataGridViewTextBoxColumn.DefaultCellStyle = DataGridViewCellStyle4

@@ -496,11 +496,12 @@ Public Class PublicadorDTE
             Catch ex As Exception
                 ActivityLog.LogException(ex.ToString, "EnviarDocumentos")
                 MarcarError(documento, $"Error al enviar: {ex.Message}")
+            Finally
+                'Se refresca solo la fila del documento (también cuando sale con Continue For): ResetBindings
+                'recargaba y medía la grilla completa (con miles de documentos tomaba segundos por documento)
+                documento.ColorFuente = Color.Black
+                RefrescarFila(i - 1)
             End Try
-
-            documento.ColorFuente = Color.Black
-            sDocumentos.ResetBindings(False)
-            xTabla.Refresh()
         Next
 
         DTE.Parametros_DTE(G_LOCALACTUAL)
@@ -511,7 +512,8 @@ Public Class PublicadorDTE
 
         Cursor = Cursors.Arrow
         Operacion(If(hay, "Envío Finalizado", "Sin documentos para enviar"))
-        sDocumentos.ResetBindings(True)
+        'Las filas ya se refrescaron una a una: solo se repinta, sin recargar (ResetBindings volvía la vista al inicio)
+        xTabla.Invalidate()
     End Sub
 
     ''' <summary>Deja el documento con error: el motivo queda en la observación y en el log (nunca en una ventana).</summary>
@@ -627,12 +629,43 @@ Public Class PublicadorDTE
         xSegundos.Text = If(xSeg < 0, "", xSeg.ToString)
     End Sub
 
+    ''' <summary>
+    ''' Refresca una sola fila de la grilla (mucho más rápido que ResetBindings, que recarga y mide todas las filas).
+    ''' La grilla sigue al documento que se envía solo si el usuario está mirando esa zona: si se desplazó a otra
+    ''' parte de la grilla, no se le mueve la vista.
+    ''' </summary>
+    Private Sub RefrescarFila(indice As Integer)
+        If indice < 0 OrElse indice >= sDocumentos.Count Then Return
+        Dim seguir = FilaVisible(indice - 1) AndAlso Not FilaVisible(indice)
+        sDocumentos.ResetItem(indice)
+        If indice < xTabla.RowCount Then
+            xTabla.InvalidateRow(indice)
+            If seguir Then
+                Try
+                    'Avanza la vista lo justo para que la fila enviada quede visible
+                    xTabla.FirstDisplayedScrollingRowIndex = Math.Max(0, indice - xTabla.DisplayedRowCount(False) + 2)
+                Catch
+                End Try
+            End If
+        End If
+    End Sub
+
+    ''' <summary>True si la fila está dentro de la parte visible de la grilla.</summary>
+    Private Function FilaVisible(indice As Integer) As Boolean
+        If indice < 0 OrElse indice >= xTabla.RowCount Then Return False
+        Dim primera = xTabla.FirstDisplayedScrollingRowIndex
+        If primera < 0 Then Return False
+        Return indice >= primera AndAlso indice < primera + xTabla.DisplayedRowCount(True)
+    End Function
+
     Private Sub xTabla_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles xTabla.CellFormatting
-        If e.RowIndex = -1 Then Exit Sub
-        Dim documento = CType(xTabla.Rows(e.RowIndex).DataBoundItem, ResultadoPublicadorDTE)
+        If e.RowIndex < 0 OrElse e.RowIndex >= xTabla.RowCount Then Exit Sub
+        Dim documento = TryCast(xTabla.Rows(e.RowIndex).DataBoundItem, ResultadoPublicadorDTE)
         If documento Is Nothing Then Exit Sub
-        xTabla.Rows(e.RowIndex).DefaultCellStyle.BackColor = documento.ColorFondo
-        xTabla.Rows(e.RowIndex).DefaultCellStyle.ForeColor = documento.ColorFuente
+        'Se pinta la celda que se está formateando; cambiar el estilo de la fila desde aquí obligaba a la grilla
+        'a repintar y a "des-compartir" cada fila, lo que con miles de filas es muy lento
+        e.CellStyle.BackColor = documento.ColorFondo
+        e.CellStyle.ForeColor = documento.ColorFuente
     End Sub
 
     Public Sub Operacion(mensaje As String, Optional fallido As Boolean = False)
